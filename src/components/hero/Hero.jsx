@@ -75,13 +75,28 @@ export default function Hero() {
             <span>Information Science Engineering Student</span>
           </div>
 
-          {/* Subtitle - Gentle slide-up and fade-in with slight delay */}
-          <h2 
-            className={`min-hero-title hero-fade-item ${isHeroVisible ? 'visible' : ''}`}
+          {/* Subtitle Tagline with Animated Inside/Outside Expanding & Contracting Frame */}
+          <div 
+            className={`tagline-frame-wrapper hero-fade-item ${isHeroVisible ? 'visible' : ''}`}
             style={{ transitionDelay: '460ms' }}
           >
-            Python Programming | Web Technologies | AI | Technology Enthusiast
-          </h2>
+            <div className="tagline-frame" aria-label="Python Programming | Web Technologies | AI | Technology Enthusiast">
+              {/* Expanding & Contracting Animated Border (Inside to Outside, Outside to Inside) */}
+              <span className="tagline-frame-pulse" aria-hidden="true" />
+              {/* Soft Ambient Accent Glow */}
+              <span className="tagline-frame-glow" aria-hidden="true" />
+              {/* Corner Accents */}
+              <span className="tagline-corner corner-tl" aria-hidden="true" />
+              <span className="tagline-corner corner-tr" aria-hidden="true" />
+              <span className="tagline-corner corner-bl" aria-hidden="true" />
+              <span className="tagline-corner corner-br" aria-hidden="true" />
+
+              {/* Exact Tagline Text - Remains 100% Readable and Stationary */}
+              <h2 className="min-hero-title">
+                Python Programming | Web Technologies | AI | Technology Enthusiast
+              </h2>
+            </div>
+          </div>
 
           {/* Supporting Paragraph - Smooth fade-in and upward movement */}
           <p 
