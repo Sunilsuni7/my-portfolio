@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * WaveBackground Component - BURGUNDY ROSE THEME
+ * WaveBackground Component - ENHANCED PINK & SOFT PEACH-ORANGE THEME
  * 
  * Elegant, smooth, continuously moving abstract multi-colour wave layers.
  * 
@@ -10,10 +10,13 @@ import React from 'react';
  * - Secondary bg:        #211A24
  * - Section bg:          #28202B
  * - Card bg:             #332735
- * - Burgundy accent:     #694D68
- * - Dusty Rose:          #D19BBE
- * - Soft Pink:           #B987A8
+ * - Burgundy:            #694D68
+ * - Visible Dusty Rose:  #D19BBE
+ * - Soft Pink:           #E3A6C8
+ * - Rose Pink:           #C77FA8
  * - Muted Silver:        #D8CED7
+ * - Soft Peach Orange:   #E69A78
+ * - Warm Coral:          #D98570
  * - Primary text:        #F5F1F3
  * - Secondary text:      #BDB4BD
  */
@@ -28,63 +31,74 @@ export default function WaveBackground() {
       <div className="wave-ambient-glow glow-bottom" />
 
       {/* ------------------------------------------------------------------
-          2. HERO PROMINENT FLOWING BURGUNDY ROSE WAVE SYSTEM
+          2. HERO PROMINENT FLOWING BURGUNDY, PINK & PEACH-ORANGE WAVE SYSTEM
           ------------------------------------------------------------------ */}
       <div className="hero-waves-container">
         {/* SVG GRADIENT DEFINITIONS */}
         <svg className="wave-defs-svg" aria-hidden="true" focusable="false">
           <defs>
-            {/* Wave 1: Burgundy -> Soft Pink -> Dusty Rose -> Muted Silver */}
+            {/* Wave 1: Burgundy -> Rose Pink -> Soft Pink -> Peach Orange -> Dusty Rose */}
             <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#694D68" stopOpacity="0.44" />
-              <stop offset="30%" stopColor="#B987A8" stopOpacity="0.38" />
-              <stop offset="65%" stopColor="#D19BBE" stopOpacity="0.36" />
-              <stop offset="100%" stopColor="#D8CED7" stopOpacity="0.38" />
+              <stop offset="0%" stopColor="#694D68" stopOpacity="0.38" />
+              <stop offset="24%" stopColor="#C77FA8" stopOpacity="0.48" />
+              <stop offset="52%" stopColor="#E3A6C8" stopOpacity="0.54" />
+              <stop offset="74%" stopColor="#E69A78" stopOpacity="0.26" />
+              <stop offset="86%" stopColor="#D19BBE" stopOpacity="0.44" />
+              <stop offset="100%" stopColor="#D8CED7" stopOpacity="0.36" />
             </linearGradient>
 
-            {/* Wave 2: Dusty Rose -> Burgundy -> Muted Silver -> Section Dark */}
+            {/* Wave 2: Dusty Rose -> Soft Pink -> Warm Coral -> Rose Pink -> Burgundy */}
             <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#D19BBE" stopOpacity="0.38" />
-              <stop offset="35%" stopColor="#694D68" stopOpacity="0.40" />
-              <stop offset="70%" stopColor="#D8CED7" stopOpacity="0.30" />
-              <stop offset="100%" stopColor="#28202B" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#D19BBE" stopOpacity="0.48" />
+              <stop offset="28%" stopColor="#E3A6C8" stopOpacity="0.52" />
+              <stop offset="50%" stopColor="#D98570" stopOpacity="0.22" />
+              <stop offset="70%" stopColor="#C77FA8" stopOpacity="0.46" />
+              <stop offset="100%" stopColor="#694D68" stopOpacity="0.40" />
             </linearGradient>
 
-            {/* Wave 3: Soft Pink -> Muted Silver -> Burgundy -> Dusty Rose */}
+            {/* Wave 3: Rose Pink -> Soft Pink -> Dusty Rose -> Peach Orange -> Burgundy */}
             <linearGradient id="waveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#B987A8" stopOpacity="0.34" />
-              <stop offset="38%" stopColor="#D8CED7" stopOpacity="0.32" />
-              <stop offset="72%" stopColor="#694D68" stopOpacity="0.36" />
-              <stop offset="100%" stopColor="#D19BBE" stopOpacity="0.30" />
+              <stop offset="0%" stopColor="#C77FA8" stopOpacity="0.44" />
+              <stop offset="30%" stopColor="#E3A6C8" stopOpacity="0.48" />
+              <stop offset="58%" stopColor="#D19BBE" stopOpacity="0.46" />
+              <stop offset="80%" stopColor="#E69A78" stopOpacity="0.20" />
+              <stop offset="100%" stopColor="#694D68" stopOpacity="0.36" />
             </linearGradient>
 
-            {/* Wave 4: Base Burgundy -> Burgundy Accent -> Soft Pink -> Dusty Rose */}
+            {/* Wave 4: Base Burgundy -> Burgundy Accent -> Rose Pink -> Soft Pink -> Dusty Rose */}
             <linearGradient id="waveGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#28202B" stopOpacity="0.48" />
-              <stop offset="32%" stopColor="#694D68" stopOpacity="0.38" />
-              <stop offset="66%" stopColor="#B987A8" stopOpacity="0.30" />
-              <stop offset="100%" stopColor="#D19BBE" stopOpacity="0.34" />
+              <stop offset="0%" stopColor="#28202B" stopOpacity="0.52" />
+              <stop offset="30%" stopColor="#694D68" stopOpacity="0.44" />
+              <stop offset="62%" stopColor="#C77FA8" stopOpacity="0.40" />
+              <stop offset="82%" stopColor="#E3A6C8" stopOpacity="0.36" />
+              <stop offset="100%" stopColor="#D19BBE" stopOpacity="0.40" />
             </linearGradient>
 
             {/* Subtle Middle Section Gradient (Skills & Projects area) */}
             <linearGradient id="waveGradMid" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#694D68" stopOpacity="0.24" />
-              <stop offset="50%" stopColor="#B987A8" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#D19BBE" stopOpacity="0.20" />
+              <stop offset="28%" stopColor="#C77FA8" stopOpacity="0.36" />
+              <stop offset="60%" stopColor="#E3A6C8" stopOpacity="0.40" />
+              <stop offset="80%" stopColor="#E69A78" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#D19BBE" stopOpacity="0.32" />
             </linearGradient>
 
             {/* Subtle Lower Section Gradient (Experience & Education area) */}
             <linearGradient id="waveGradLower" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#D19BBE" stopOpacity="0.20" />
-              <stop offset="50%" stopColor="#694D68" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#D8CED7" stopOpacity="0.16" />
+              <stop offset="0%" stopColor="#D19BBE" stopOpacity="0.34" />
+              <stop offset="35%" stopColor="#E3A6C8" stopOpacity="0.38" />
+              <stop offset="62%" stopColor="#D98570" stopOpacity="0.16" />
+              <stop offset="82%" stopColor="#C77FA8" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#694D68" stopOpacity="0.26" />
             </linearGradient>
 
             {/* Subtle Contact & Footer Section Gradient */}
             <linearGradient id="waveGradContact" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#694D68" stopOpacity="0.22" />
-              <stop offset="45%" stopColor="#D19BBE" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#B987A8" stopOpacity="0.19" />
+              <stop offset="0%" stopColor="#694D68" stopOpacity="0.26" />
+              <stop offset="32%" stopColor="#C77FA8" stopOpacity="0.36" />
+              <stop offset="65%" stopColor="#E3A6C8" stopOpacity="0.40" />
+              <stop offset="82%" stopColor="#E69A78" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#D19BBE" stopOpacity="0.32" />
             </linearGradient>
           </defs>
         </svg>
@@ -201,11 +215,11 @@ export default function WaveBackground() {
       </div>
 
       {/* ------------------------------------------------------------------
-          4. SUBTLE RADIAL HIGHLIGHT ACCENTS (Burgundy, Dusty Rose & Soft Pink)
+          4. SUBTLE RADIAL HIGHLIGHT ACCENTS (Enhanced Pink & Peach-Orange)
           ------------------------------------------------------------------ */}
-      <div className="wave-accent-orb orb-burgundy" />
-      <div className="wave-accent-orb orb-dusty-rose" />
       <div className="wave-accent-orb orb-soft-pink" />
+      <div className="wave-accent-orb orb-dusty-rose" />
+      <div className="wave-accent-orb orb-peach-orange" />
     </div>
   );
 }
