@@ -12,9 +12,55 @@ const techBadges = [
   "Git"
 ];
 
+const TAGLINE_TEXT = "Python Programming | Web Technologies | AI | Technology Enthusiast";
+const TYPING_SPEED = 60;      // ms per character typed
+const DELETING_SPEED = 30;    // ms per character deleted
+const PAUSE_COMPLETE = 2200;  // ms pause after full sentence is typed
+const PAUSE_EMPTY = 500;      // ms pause before typing begins again
+
 export default function Hero() {
   const heroRef = useRef(null);
   const [isHeroVisible, setIsHeroVisible] = useState(false);
+  const [displayedTagline, setDisplayedTagline] = useState('');
+  const [isTyping, setIsTyping] = useState(true);
+
+  // Smooth Continuous Typing & Deleting Animation
+  useEffect(() => {
+    // Accessibility check: prefers-reduced-motion
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayedTagline(TAGLINE_TEXT);
+      return;
+    }
+
+    let timer;
+
+    if (isTyping) {
+      if (displayedTagline.length < TAGLINE_TEXT.length) {
+        timer = setTimeout(() => {
+          setDisplayedTagline(TAGLINE_TEXT.slice(0, displayedTagline.length + 1));
+        }, TYPING_SPEED);
+      } else {
+        // Tagline fully typed: pause briefly before deleting
+        timer = setTimeout(() => {
+          setIsTyping(false);
+        }, PAUSE_COMPLETE);
+      }
+    } else {
+      if (displayedTagline.length > 0) {
+        timer = setTimeout(() => {
+          setDisplayedTagline(TAGLINE_TEXT.slice(0, displayedTagline.length - 1));
+        }, DELETING_SPEED);
+      } else {
+        // Tagline fully deleted: pause briefly before typing starts again
+        timer = setTimeout(() => {
+          setIsTyping(true);
+        }, PAUSE_EMPTY);
+      }
+    }
+
+    // Clean up animation timer when component updates or unmounts
+    return () => clearTimeout(timer);
+  }, [displayedTagline, isTyping]);
 
   useEffect(() => {
     // Accessibility check: prefers-reduced-motion
@@ -75,25 +121,25 @@ export default function Hero() {
             <span>Information Science Engineering Student</span>
           </div>
 
-          {/* Subtitle Tagline with Animated Inside/Outside Expanding & Contracting Frame */}
+          {/* Subtitle Tagline with Premium Typing Animation */}
           <div 
             className={`tagline-frame-wrapper hero-fade-item ${isHeroVisible ? 'visible' : ''}`}
             style={{ transitionDelay: '460ms' }}
           >
-            <div className="tagline-frame" aria-label="Python Programming | Web Technologies | AI | Technology Enthusiast">
-              {/* Expanding & Contracting Animated Border (Inside to Outside, Outside to Inside) */}
-              <span className="tagline-frame-pulse" aria-hidden="true" />
-              {/* Soft Ambient Accent Glow */}
-              <span className="tagline-frame-glow" aria-hidden="true" />
-              {/* Corner Accents */}
-              <span className="tagline-corner corner-tl" aria-hidden="true" />
-              <span className="tagline-corner corner-tr" aria-hidden="true" />
-              <span className="tagline-corner corner-bl" aria-hidden="true" />
-              <span className="tagline-corner corner-br" aria-hidden="true" />
-
-              {/* Exact Tagline Text - Remains 100% Readable and Stationary */}
-              <h2 className="min-hero-title">
-                Python Programming | Web Technologies | AI | Technology Enthusiast
+            <div className="tagline-frame">
+              <h2 className="min-hero-title" aria-label={TAGLINE_TEXT}>
+                <span className="tagline-text-stack">
+                  {/* Invisible Sizer Text: Locks width and height to prevent layout shifts */}
+                  <span className="tagline-sizer" aria-hidden="true">
+                    {TAGLINE_TEXT}
+                    <span className="tagline-cursor-placeholder" />
+                  </span>
+                  {/* Visible Animated Typing Text with Blinking Vertical Cursor */}
+                  <span className="tagline-typed-content" aria-hidden="true">
+                    {displayedTagline}
+                    <span className="tagline-cursor" />
+                  </span>
+                </span>
               </h2>
             </div>
           </div>

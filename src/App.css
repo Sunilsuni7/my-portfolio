@@ -1419,31 +1419,13 @@ img {
     filter: drop-shadow(0 0 10px rgba(209, 155, 190, 0.2)) !important;
   }
 
-  .tagline-frame-pulse,
-  .tagline-frame-glow,
-  .tagline-corner {
-    animation: none !important;
-    transition: none !important;
-  }
-  .tagline-frame-pulse {
-    inset: -3px -6px !important;
-    opacity: 0.75 !important;
-    transform: none !important;
-    border-color: rgba(214, 183, 122, 0.7) !important;
-    box-shadow: 0 0 10px rgba(214, 183, 122, 0.3) !important;
-  }
-  .tagline-frame-glow {
-    opacity: 0.35 !important;
-    inset: -5px -8px !important;
-  }
-  .tagline-corner {
-    transform: none !important;
-    opacity: 0.8 !important;
+  .tagline-cursor {
+    display: none !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   ANIMATED TAGLINE – INSIDE/OUTSIDE EXPANDING & CONTRACTING FRAME EFFECT
+   PREMIUM TAGLINE TYPING ANIMATION & ZERO-SHIFT CONTAINER
    -------------------------------------------------------------------------- */
 .tagline-frame-wrapper {
   margin-bottom: 20px;
@@ -1467,160 +1449,75 @@ img {
     inset 0 1px 0 rgba(227, 166, 200, 0.12);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   overflow: visible;
+  width: 100%;
+  max-width: fit-content;
 }
 
 .tagline-frame:hover {
   border-color: rgba(214, 183, 122, 0.45);
   box-shadow: 
     0 10px 28px -4px rgba(0, 0, 0, 0.55),
-    0 0 20px rgba(214, 183, 122, 0.20),
-    inset 0 1px 0 rgba(214, 183, 122, 0.25);
+    0 0 20px rgba(214, 183, 122, 0.18),
+    inset 0 1px 0 rgba(214, 183, 122, 0.22);
 }
 
-/* 1. EXPANDING & CONTRACTING BORDER (INSIDE TO OUTSIDE, OUTSIDE TO INSIDE) */
-.tagline-frame-pulse {
-  position: absolute;
+/* Zero-Shift CSS Grid Stack for Typing Animation */
+.tagline-text-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+/* Invisible Sizer Text: Locks exact width & height so surrounding layout NEVER jumps */
+.tagline-sizer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  user-select: none;
   pointer-events: none;
-  border-radius: 10px;
-  border: 1.5px solid rgba(214, 183, 122, 0.65);
-  animation: taglineFrameInsideOutside 3.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
-  will-change: inset, opacity, box-shadow, transform;
+  opacity: 0;
+  display: inline;
 }
 
-@keyframes taglineFrameInsideOutside {
-  0% {
-    /* Inside (contracted tight against inner container) */
-    inset: 2px 4px;
-    opacity: 0.40;
-    transform: scale(0.985);
-    border-color: rgba(209, 155, 190, 0.45);
-    box-shadow: 
-      0 0 6px rgba(214, 183, 122, 0.20),
-      inset 0 0 6px rgba(209, 155, 190, 0.15);
+/* Visible Typed Content */
+.tagline-typed-content {
+  grid-area: 1 / 1;
+  display: inline;
+  position: relative;
+  word-break: break-word;
+}
+
+/* Blinking Vertical Cursor */
+.tagline-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.15em;
+  background-color: var(--accent);
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  box-shadow: 0 0 8px rgba(214, 183, 122, 0.65);
+  animation: taglineCursorBlink 0.85s step-end infinite;
+  will-change: opacity;
+}
+
+.tagline-cursor-placeholder {
+  display: inline-block;
+  width: 2.5px;
+  margin-left: 4px;
+}
+
+@keyframes taglineCursorBlink {
+  0%, 100% {
+    opacity: 1;
   }
   50% {
-    /* Outside (expanded outward with glowing aura) */
-    inset: -6px -12px;
-    opacity: 0.95;
-    transform: scale(1.025);
-    border-color: rgba(214, 183, 122, 0.85);
-    box-shadow: 
-      0 0 16px rgba(214, 183, 122, 0.45),
-      0 0 32px rgba(209, 155, 190, 0.30),
-      inset 0 0 10px rgba(227, 166, 200, 0.20);
-  }
-  100% {
-    /* Back to Inside (contracted) */
-    inset: 2px 4px;
-    opacity: 0.40;
-    transform: scale(0.985);
-    border-color: rgba(209, 155, 190, 0.45);
-    box-shadow: 
-      0 0 6px rgba(214, 183, 122, 0.20),
-      inset 0 0 6px rgba(209, 155, 190, 0.15);
+    opacity: 0;
   }
 }
 
-/* 2. SUBTLE MATCHING AMBIENT GLOW */
-.tagline-frame-glow {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 14px;
-  animation: taglineGlowInsideOutside 3.8s cubic-bezier(0.42, 0, 0.58, 1) infinite;
-  will-change: inset, opacity, filter;
-}
-
-@keyframes taglineGlowInsideOutside {
-  0% {
-    inset: 0px;
-    opacity: 0.20;
-    background: radial-gradient(ellipse at 50% 50%, rgba(209, 155, 190, 0.18) 0%, transparent 70%);
-    filter: blur(6px);
-  }
-  50% {
-    inset: -10px -18px;
-    opacity: 0.70;
-    background: radial-gradient(ellipse at 50% 50%, rgba(214, 183, 122, 0.28) 0%, rgba(209, 155, 190, 0.22) 45%, transparent 75%);
-    filter: blur(12px);
-  }
-  100% {
-    inset: 0px;
-    opacity: 0.20;
-    background: radial-gradient(ellipse at 50% 50%, rgba(209, 155, 190, 0.18) 0%, transparent 70%);
-    filter: blur(6px);
-  }
-}
-
-/* 3. ELEGANT CORNER ACCENTS GLIDING IN UNISON */
-.tagline-corner {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  pointer-events: none;
-  z-index: 3;
-  animation-duration: 3.8s;
-  animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-  animation-iteration-count: infinite;
-  will-change: transform, opacity, filter;
-}
-
-.tagline-corner.corner-tl {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
-  border-top-left-radius: 4px;
-  animation-name: taglineCornerTL;
-}
-@keyframes taglineCornerTL {
-  0% { transform: translate(1px, 1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-  50% { transform: translate(-3px, -3px); opacity: 1; filter: drop-shadow(0 0 6px rgba(214, 183, 122, 0.85)); }
-  100% { transform: translate(1px, 1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-}
-
-.tagline-corner.corner-tr {
-  top: -1px;
-  right: -1px;
-  border-top: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  border-top-right-radius: 4px;
-  animation-name: taglineCornerTR;
-}
-@keyframes taglineCornerTR {
-  0% { transform: translate(-1px, 1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-  50% { transform: translate(3px, -3px); opacity: 1; filter: drop-shadow(0 0 6px rgba(214, 183, 122, 0.85)); }
-  100% { transform: translate(-1px, 1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-}
-
-.tagline-corner.corner-bl {
-  bottom: -1px;
-  left: -1px;
-  border-bottom: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
-  border-bottom-left-radius: 4px;
-  animation-name: taglineCornerBL;
-}
-@keyframes taglineCornerBL {
-  0% { transform: translate(1px, -1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-  50% { transform: translate(-3px, 3px); opacity: 1; filter: drop-shadow(0 0 6px rgba(214, 183, 122, 0.85)); }
-  100% { transform: translate(1px, -1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-}
-
-.tagline-corner.corner-br {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  border-bottom-right-radius: 4px;
-  animation-name: taglineCornerBR;
-}
-@keyframes taglineCornerBR {
-  0% { transform: translate(-1px, -1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-  50% { transform: translate(3px, 3px); opacity: 1; filter: drop-shadow(0 0 6px rgba(214, 183, 122, 0.85)); }
-  100% { transform: translate(-1px, -1px); opacity: 0.55; filter: drop-shadow(0 0 2px rgba(214, 183, 122, 0.25)); }
-}
-
-/* 4. EXACT TAGLINE TEXT: Stationary, Clean, and Crisply Readable */
+/* Exact Tagline Title Styling (Times New Roman Heading Font) */
 .min-hero-title {
   position: relative;
   z-index: 2;
@@ -1631,6 +1528,7 @@ img {
   letter-spacing: -0.01em;
   line-height: 1.4;
   margin: 0;
+  width: 100%;
   text-shadow: 0 0 16px rgba(214, 183, 122, 0.20);
 }
 
