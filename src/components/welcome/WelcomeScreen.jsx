@@ -2,8 +2,69 @@ import { useState, useEffect } from 'react';
 import { ArrowRight, Code2, Sparkles, Terminal } from 'lucide-react';
 import './WelcomeScreen.css';
 
+const WELCOME_FULL_TEXT = "Welcome to Sunil S";
+const PREFIX_LENGTH = 11; // "Welcome to " length
+
 export default function WelcomeScreen({ onEnter }) {
   const [isExiting, setIsExiting] = useState(false);
+  const [charIndex, setCharIndex] = useState(0);
+  const [animPhase, setAnimPhase] = useState('typing'); // 'typing', 'expanding', 'holding', 'contracting', 'fading', 'pause'
+
+  // Heading Continuous Animation: Character-by-character typing -> Outward Expansion -> Hold -> Inward Contraction -> Fade-out -> Repeat
+  useEffect(() => {
+    // Accessibility check: prefers-reduced-motion
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCharIndex(WELCOME_FULL_TEXT.length);
+      setAnimPhase('holding');
+      return;
+    }
+
+    let timer;
+
+    if (animPhase === 'typing') {
+      if (charIndex < WELCOME_FULL_TEXT.length) {
+        timer = setTimeout(() => {
+          setCharIndex(prev => prev + 1);
+        }, 75); // Typing speed per character
+      } else {
+        // Fully visible: trigger subtle outward expansion from center
+        setAnimPhase('expanding');
+      }
+    } else if (animPhase === 'expanding') {
+      // Wait for expansion transition to complete (650ms)
+      timer = setTimeout(() => {
+        setAnimPhase('holding');
+      }, 650);
+    } else if (animPhase === 'holding') {
+      // Hold expanded state briefly (1200ms)
+      timer = setTimeout(() => {
+        setAnimPhase('contracting');
+      }, 1200);
+    } else if (animPhase === 'contracting') {
+      // Smoothly contract inward (650ms), then fade out
+      timer = setTimeout(() => {
+        setAnimPhase('fading');
+      }, 650);
+    } else if (animPhase === 'fading') {
+      // Fade out transition (500ms)
+      timer = setTimeout(() => {
+        setAnimPhase('pause');
+      }, 500);
+    } else if (animPhase === 'pause') {
+      // Brief pause before restarting loop
+      timer = setTimeout(() => {
+        setCharIndex(0);
+        setAnimPhase('typing');
+      }, 350);
+    }
+
+    // Clean up animation timers on phase update or unmount
+    return () => clearTimeout(timer);
+  }, [charIndex, animPhase]);
+
+  const typedText = WELCOME_FULL_TEXT.slice(0, charIndex);
+  const prefixText = typedText.slice(0, Math.min(charIndex, PREFIX_LENGTH));
+  const nameText = charIndex > PREFIX_LENGTH ? typedText.slice(PREFIX_LENGTH) : '';
 
   const handleEnterClick = () => {
     if (isExiting) return;
@@ -144,10 +205,23 @@ export default function WelcomeScreen({ onEnter }) {
             </div>
           </div>
 
-          {/* Main Heading: Welcome to Sunil S */}
-          <h1 className="rose-welcome-heading">
-            <span className="rose-heading-prefix">Welcome to </span>
-            <span className="rose-heading-name">Sunil S</span>
+          {/* Main Heading: Welcome to Sunil S with Continuous Expansion & Contraction Animation */}
+          <h1 className="rose-welcome-heading" aria-label={WELCOME_FULL_TEXT}>
+            <span className="welcome-heading-stack">
+              {/* Invisible Sizer to completely prevent layout shifting */}
+              <span className="welcome-heading-sizer" aria-hidden="true">
+                <span className="rose-heading-prefix">Welcome to </span>
+                <span className="rose-heading-name">Sunil S</span>
+                <span className="rose-cursor-placeholder" />
+              </span>
+
+              {/* Animated Text Container: Typing -> Outward Expansion -> Hold -> Inward Contraction -> Fade Out */}
+              <span className={`welcome-heading-animated phase-${animPhase}`} aria-hidden="true">
+                <span className="rose-heading-prefix">{prefixText}</span>
+                {nameText && <span className="rose-heading-name">{nameText}</span>}
+                <span className="rose-welcome-cursor" />
+              </span>
+            </span>
           </h1>
 
           {/* Description Text */}
