@@ -1,5 +1,6 @@
 import classicShopImg from "../assets/classic-online-shop.png";
 import healthcareProImg from "../assets/healthcarepro.png";
+import aiAssistantImg from "../assets/intelligent-ai-assistant.png";
 
 export const projects = [
   {
@@ -32,6 +33,8 @@ export const projects = [
     id: "intelligent-ai-productivity-assistant",
     title: "Intelligent AI Productivity Assistant",
     category: "AI & Backend Development",
+    image: aiAssistantImg,
+    imagePublicPath: "intelligent-ai-assistant.png",
     overview:
       "An AI-powered productivity assistant for managing tasks, reminders, and natural-language user queries using FastAPI and Gemini LLM.",
     features: [
@@ -49,7 +52,7 @@ export const projects = [
       "Streamlit",
     ],
     github: "https://github.com/Sunilsuni7/Gen-AI-Lab",
-    liveDemo: null,
+    liveDemo: "https://intelligent-ai-productivity-assistant.vercel.app/",
   },
   {
     id: "patient-care-management-system",
