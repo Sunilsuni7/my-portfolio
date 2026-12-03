@@ -1,4 +1,5 @@
 import classicShopImg from "../assets/classic-online-shop.png";
+import healthcareProImg from "../assets/healthcarepro.png";
 
 export const projects = [
   {
@@ -54,6 +55,8 @@ export const projects = [
     id: "patient-care-management-system",
     title: "Patient Care Management System for Healthcare Services",
     category: "Healthcare Full Stack Platform",
+    image: healthcareProImg,
+    imagePublicPath: "healthcarepro.png",
     overview:
       "A healthcare web application designed to streamline doctor discovery, appointment booking, role-based dashboards, and appointment status tracking.",
     features: [
@@ -71,6 +74,6 @@ export const projects = [
       "Role-Based Access Control",
     ],
     github: "https://github.com/Sunilsuni7",
-    liveDemo: null,
+    liveDemo: "https://healthcarepro-mu.vercel.app/",
   },
 ];

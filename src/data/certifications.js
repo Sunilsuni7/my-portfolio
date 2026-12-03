@@ -40,4 +40,11 @@ export const certifications = [
     imagePublicPath: "deloitte-data-analytics.png",
     hasImage: true,
   },
+  {
+    id: "basics-of-python",
+    title: "Basics of Python",
+    organization: "Infosys Springboard",
+    date: "April 2026",
+    hasImage: false,
+  },
 ];
